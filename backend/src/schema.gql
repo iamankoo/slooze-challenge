@@ -1,0 +1,132 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuditLog {
+  action: String!
+  createdAt: DateTime!
+  id: ID!
+  metadata: JSONObject
+  user: User
+  userId: String
+}
+
+type AuthResponse {
+  accessToken: String!
+  user: User!
+}
+
+enum Country {
+  INDIA
+  USA
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject
+
+input LoginDto {
+  email: String!
+  password: String!
+}
+
+type MenuItem {
+  description: String!
+  id: ID!
+  imageUrl: String!
+  isAvailable: Boolean!
+  name: String!
+  price: Float!
+  restaurantId: String!
+}
+
+type Mutation {
+  cancelOrder(orderId: String!): Order!
+  checkoutOrder(orderId: String!, paymentMethodId: String!): Order!
+  createMenuItem(description: String!, imageUrl: String!, name: String!, price: Float!, restaurantId: String!): MenuItem!
+  createOrder(items: [OrderItemInput!]!, restaurantId: String!): Order!
+  createPaymentMethod(brand: String!, cardHolderName: String!, cardLast4: String!, expiryMonth: Int!, expiryYear: Int!, userId: String!): PaymentMethod!
+  deletePaymentMethod(id: String!): PaymentMethod!
+  login(loginDto: LoginDto!): AuthResponse!
+  updatePaymentMethod(cardHolderName: String, expiryMonth: Int, expiryYear: Int, id: String!): PaymentMethod!
+}
+
+type Order {
+  createdAt: DateTime!
+  id: ID!
+  items: [OrderItem]!
+  restaurantId: String!
+  status: OrderStatus!
+  total: Float!
+  userId: String!
+}
+
+type OrderItem {
+  id: ID!
+  menuItemId: String!
+  priceAtPurchase: Float!
+  quantity: Int!
+}
+
+input OrderItemInput {
+  menuItemId: String!
+  quantity: Int!
+}
+
+enum OrderStatus {
+  CANCELLED
+  CREATED
+  PAID
+}
+
+type PaymentMethod {
+  brand: String!
+  cardHolderName: String!
+  cardLast4: String!
+  expiryMonth: Int!
+  expiryYear: Int!
+  id: ID!
+  userId: String!
+}
+
+type Query {
+  auditLogs: [AuditLog!]!
+  me: User!
+  orders: [Order!]!
+  paymentMethods: [PaymentMethod!]!
+  restaurant(id: String!): Restaurant
+  restaurants: [Restaurant!]!
+  users: [User!]!
+}
+
+type Restaurant {
+  country: Country!
+  createdAt: DateTime!
+  description: String!
+  id: ID!
+  imageUrl: String!
+  menuItems: [MenuItem]!
+  name: String!
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+type User {
+  country: Country!
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  name: String!
+  role: Role!
+  updatedAt: DateTime!
+}
